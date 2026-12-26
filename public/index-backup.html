@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC PODI SUDDA MINI BOT</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#080808;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
+}
+header{
+  background:#160000;
+  padding:25px 10px;
+  border-bottom:2px solid red;
+}
+h1{
+  color:#ff2020;
+  text-shadow:0 0 15px red;
+  font-size:25px;
+}
+.logo{
+  width:120px;
+  height:120px;
+  border:3px solid red;
+  border-radius:50%;
+  margin:20px auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:45px;
+  box-shadow:0 0 25px red;
+}
+.chat{
+  margin:20px auto;
+  padding:15px;
+  max-width:450px;
+}
+#messages{
+  background:#151515;
+  height:280px;
+  overflow:auto;
+  border:1px solid #600;
+  padding:12px;
+  border-radius:12px;
+  text-align:left;
+}
+input{
+  width:70%;
+  padding:13px;
+  margin-top:12px;
+  border-radius:8px;
+  border:1px solid red;
+  background:#222;
+  color:white;
+}
+button{
+  padding:13px;
+  background:red;
+  color:white;
+  border:0;
+  border-radius:8px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>DC PODI SUDDA MINI BOT</h1>
+<p>WELCOME TO MY MINI BOT</p>
+</header>
+<div class="logo">DC</div>
+<div class="chat">
+<div id="messages">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC PODI SUDDA MINI BOT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial;text-align:center}
+header{background:#160000;padding:22px;border-bottom:2px solid red}
+h1{color:#ff2020;text-shadow:0 0 15px red;font-size:24px}
+.logo{width:125px;height:125px;border:3px solid red;border-radius:50%;margin:20px auto;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 25px red}
+.logo img{width:100%;height:100%;object-fit:cover}
+.card{max-width:450px;margin:18px auto;padding:18px;background:#151515;border:1px solid #600;border-radius:14px}
+button{padding:12px 18px;background:red;color:white;border:0;border-radius:8px;margin:5px}
+input{padding:12px;background:#222;color:white;border:1px solid red;border-radius:8px;max-width:90%}
+#messages{height:230px;overflow:auto;text-align:left;padding:12px;background:#080808;border-radius:10px}
+#preview{max-width:100%;max-height:300px;margin-top:12px;border-radius:10px}
+footer{padding:20px;color:#ff5555}
+</style>
+</head>
+<body>
+<header>
+<h1>DC PODI SUDDA MINI BOT</h1>
+WELCOME TO MY MINI BOT
+</header>
+
+<div class="logo">
+<img src="/profile.jpg" alt="My Profile" onerror="this.style.display='none';this.parentElement.innerHTML='DC'">
+</div>
+
+<div class="card">
+<h2>🤖 DC MINI BOT ONLINE!</h2>
+<p>ඔබව සාදරයෙන් පිළිගනිමු.</p>
+<div id="messages">
+<p>🤖 DC PODI SUDDA MINI BOT ONLINE!</p>
+</div>
+<input id="msg" placeholder="Type a message...">
+<button onclick="send()">SEND</button>
+</div>
+
+<div class="card">
+<h2>📸 DC PHOTO EDITOR</h2>
+<input type="file" id="photo" accept="image/*">
+<br>
+<img id="preview" alt="Photo preview" hidden>
+<br>
+<button onclick="filterPhoto('none')">NORMAL</button>
+<button onclick="filterPhoto('brightness(1.3)')">BRIGHT</button>
+<button onclick="filterPhoto('grayscale(1)')">BLACK & WHITE</button>
+<button onclick="filterPhoto('contrast(1.5)')">CONTRAST</button>
+<br>
+<button onclick="downloadPhoto()">SAVE PHOTO</button>
+</div>
+
+<div class="card">
+<h2>📱 WHATSAPP CONNECT</h2>
+<p>DC PODI SUDDA MINI BOT</p>
+<input id="number" placeholder="947XXXXXXXX">
+<br>
+<button onclick="pair()">GET PAIRING CODE</button>
+<p id="pairResult">Waiting...</p>
+</div>
+
+<footer>© DC PODI SUDDA MINI BOT</footer>
+
+<script>
+function send(){
+const input=document.getElementById('msg');
+const box=document.getElementById('messages');
+const value=input.value.trim();
+if(!value)return;
+const user=document.createElement('p');
+user.textContent='👤 '+value;
+box.appendChild(user);
+const reply=document.createElement('p');
+reply.textContent='🤖 DC PODI SUDDA MINI BOT: Message received!';
+box.appendChild(reply);
+input.value='';
+box.scrollTop=box.scrollHeight;
+}
+
+const photo=document.getElementById('photo');
+const preview=document.getElementById('preview');
+
+photo.onchange=()=>{
+const file=photo.files[0];
+if(!file)return;
+preview.src=URL.createObjectURL(file);
+preview.hidden=false;
+};
+
+function filterPhoto(value){
+if(!preview.src)return alert('Upload a photo first!');
+preview.style.filter=value;
+}
+
+function downloadPhoto(){
+if(!preview.src)return alert('Upload a photo first!');
+const canvas=document.createElement('canvas');
+const ctx=canvas.getContext('2d');
+const img=new Image();
+img.onload=()=>{
+canvas.width=img.naturalWidth;
+canvas.height=img.naturalHeight;
+ctx.filter=getComputedStyle(preview).filter;
+ctx.drawImage(img,0,0);
+const a=document.createElement('a');
+a.download='DC-PODI-SUDDA-EDIT.jpg';
+a.href=canvas.toDataURL('image/jpeg',0.95);
+a.click();
+};
+img.src=preview.src;
+}
+
+async function pair(){
+const number=document.getElementById('number').value.trim();
+const result=document.getElementById('pairResult');
+result.textContent='Please wait...';
+try{
+const response=await fetch('/api/pair',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({number})
+});
+const data=await response.json();
+result.textContent=data.pairingCode || data.error || 'Pairing failed';
+}catch(e){
+result.textContent='Server connection error';
+}
+}
+</script>
+</body>
+</html>
